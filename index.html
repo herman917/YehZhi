@@ -192,7 +192,7 @@
     <footer class="py-4 text-center text-xs text-slate-500 border-t border-slate-200/70 space-y-1">
         <div>👋 <a href="https://herman917.github.io/herman-home/" target="_blank" rel="noopener noreferrer"
             class="underline hover:text-brand-600">https://herman917.github.io/herman-home/</a></div>
-        <div>在線人數: 1028</div>
+        <div>在線人數: 1028 ｜ 瀏覽次數: <span id="visitCountVal">--</span></div>
     </footer>
 
     <!-- Side Drawer Overlay -->
@@ -791,6 +791,21 @@
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
+
+        (function recordPageVisit() {
+            const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyHs9OjJ9xWq92qXpXhTWwlvGhbi77CUK9EoCWVsPdKxpbwBpyZ8p4Sg4VeD1er_LGE/exec';
+            const WORK_URL = 'https://herman917.github.io/YehZhi/';
+            const WORK_NAME = '葉子老師猿猴式超慢跑';
+            const el = document.getElementById('visitCountVal');
+            fetch(`${GAS_ENDPOINT}?action=visit&url=${encodeURIComponent(WORK_URL)}&name=${encodeURIComponent(WORK_NAME)}`)
+                .then((res) => res.json())
+                .then((data) => {
+                    if (el && data && data.ok && data.count !== undefined) {
+                        el.textContent = Number(data.count).toLocaleString();
+                    }
+                })
+                .catch(() => {});
+        })();
     </script>
 </body>
 
